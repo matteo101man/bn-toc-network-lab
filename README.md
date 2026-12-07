@@ -29,11 +29,13 @@ The browser animates predefined packet paths and checks them against the firewal
 | File or directory | Purpose |
 | --- | --- |
 | [`public/`](public/) | Static site built with HTML, CSS, JavaScript modules, and SVG. The browser runs the site without a JavaScript framework, a build step, or an application server. |
-| [`network.mjs`](public/network.mjs) and [`floor-plan.mjs`](public/floor-plan.mjs) | Define the devices, links, traffic paths, and room layout. |
-| [`address-plan.mjs`](public/address-plan.mjs) and [`ios-config.mjs`](public/ios-config.mjs) | Define IP addresses and firewall rules and generate the reference IOS configuration. |
-| [`brief.mjs`](public/brief.mjs) | Defines the presentation cards and links them to traffic traces. |
+| [`network.mjs`](public/scripts/network.mjs) and [`floor-plan.mjs`](public/scripts/floor-plan.mjs) | Define the devices, links, traffic paths, and room layout. |
+| [`address-plan.mjs`](public/scripts/address-plan.mjs) and [`ios-config.mjs`](public/scripts/ios-config.mjs) | Define IP addresses and firewall rules and generate the reference IOS configuration. |
+| [`brief.mjs`](public/scripts/brief.mjs) | Defines the presentation cards and links them to traffic traces. |
 | [`firebase.json`](firebase.json) | Configures Firebase Hosting for the static site. |
-| [`build-packet-tracer.py`](build-packet-tracer.py) | Uses Python and Node.js to generate a Cisco Packet Tracer lab from the same project data. |
+| [`public/assets/`](public/assets/) | Device artwork used in the topology and physical views. |
+| [`packet-tracer/`](packet-tracer/) | Ready-to-open lab, Python generator, and its pinned dependency. The generator reads the same project data with Node.js. |
+| [`docs/`](docs/) | Topology screenshot and [network design notes](docs/network-design.md). |
 
 ## Run locally
 
@@ -49,13 +51,17 @@ Open [localhost:8000](http://localhost:8000/). If the server assigns the wrong m
 npx firebase-tools emulators:start --only hosting --project demo-bn-toc-network-lab
 ```
 
-## Generate the Packet Tracer lab
+## Use the Packet Tracer lab
+
+Open [BN TOC Network Lab.pkt](packet-tracer/BN%20TOC%20Network%20Lab.pkt) in Cisco Packet Tracer 9.0.1.
+
+### Regenerate the lab
 
 Install Git, Node.js, Python 3.10 or later, and Cisco Packet Tracer 9.0.1 with its bundled zone-based firewall exercise. Use `--installation` if Packet Tracer uses a different installation path.
 
 ```sh
-python -m pip install "packet-tracer-pkt-format @ git+https://github.com/aacanadaa/packet-tracer-pkt-format.git@3edcc65e56a51f381643ccc1a99b63423f0626c1"
-python build-packet-tracer.py
+python -m pip install -r packet-tracer/requirements.txt
+python packet-tracer/build-packet-tracer.py
 ```
 
-Open `BN TOC Network Lab.pkt` in Packet Tracer. The generator checks the device and link counts in the saved file. The five packet flows still need verification in Packet Tracer.
+The generator saves the lab in `packet-tracer/` and checks the device and link counts.

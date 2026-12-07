@@ -13,7 +13,8 @@ from pkt_core.builder import Lab
 from pkt_core.models import Lab as SavedLab
 
 
-ROOT = Path(__file__).resolve().parent
+LAB_DIR = Path(__file__).resolve().parent
+ROOT = LAB_DIR.parent
 DEFAULT_INSTALL = Path('C:/Program Files/Cisco Packet Tracer 9.0.1')
 TOC_MODELS = {
     'cloud': ('Server-PT', 'Upstream Test Host'),
@@ -35,9 +36,9 @@ UPLINK_PORTS = {
 
 def planner():
     source = '''
-      import { devices, links } from './public/network.mjs';
-      import { endpoints, vlanPlan, staffTrunk, transit, upstream } from './public/address-plan.mjs';
-      import { iosConfigurations } from './public/ios-config.mjs';
+      import { devices, links } from './public/scripts/network.mjs';
+      import { endpoints, vlanPlan, staffTrunk, transit, upstream } from './public/scripts/address-plan.mjs';
+      import { iosConfigurations } from './public/scripts/ios-config.mjs';
       console.log(JSON.stringify({ devices, links, endpoints, vlanPlan, staffTrunk,
         transit, upstream, configs: iosConfigurations().map(([, commands]) => commands) }));
     '''
@@ -187,6 +188,6 @@ def build(installation, output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--installation', type=Path, default=DEFAULT_INSTALL)
-    parser.add_argument('--output', type=Path, default=ROOT / 'BN TOC Network Lab.pkt')
+    parser.add_argument('--output', type=Path, default=LAB_DIR / 'BN TOC Network Lab.pkt')
     options = parser.parse_args()
     build(options.installation, options.output)
