@@ -168,3 +168,7 @@ python3 -m venv .venv
 ```
 
 Replace `/path/to/packet-tracer` with the folder that contains Packet Tracer's `saves` directory. Add `--installation` on Windows if you used a different installation folder. The generator saves the new lab in `packet-tracer/`.
+
+## License
+
+The project source code and documentation use the [MIT License](LICENSE).
