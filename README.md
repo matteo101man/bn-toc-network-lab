@@ -2,6 +2,39 @@
 
 The BN TOC Network Lab is an interactive classroom model of a battalion tactical operations center. It shows how eight workstations use shared services and how a firewall controls traffic between network zones.
 
+## Source code
+
+The web app uses HTML, CSS, SVG, and JavaScript modules. The browser loads the modules directly. Python supports local hosting and Packet Tracer lab generation. The Windows installer uses Inno Setup.
+
+### Web app
+
+| File | What it contains and does |
+| --- | --- |
+| [`public/index.html`](public/index.html) | Defines the page, view tabs, controls, and dialogs. Loads `app.mjs`. |
+| [`public/styles.css`](public/styles.css) | Sets the layout, colors, device labels, and animations for packet movement and firewall decisions. |
+| [`app.mjs`](public/scripts/app.mjs) | Draws the devices and links, changes views, and handles zoom, pan, and full screen. Runs the trace controls and shows where the firewall allows or blocks a packet. |
+| [`network.mjs`](public/scripts/network.mjs) | Defines the zones, devices, logical connections, and five trace paths. It also holds the text shown at each trace step. |
+| [`address-plan.mjs`](public/scripts/address-plan.mjs) | Defines the IP addresses, VLAN gateways, port assignments, and firewall rules. Matches each sample packet against those rules. |
+| [`floor-plan.mjs`](public/scripts/floor-plan.mjs) | Defines the TOC rooms, device positions, and cable routes for the physical view. |
+| [`port-labels.mjs`](public/scripts/port-labels.mjs) | Places backbone and access port labels on both diagram views. Reads the access port assignments from the address plan. |
+| [`brief.mjs`](public/scripts/brief.mjs) | Holds the briefing sequence, card text, and the traces available from each card. |
+| [`ip-panel.mjs`](public/scripts/ip-panel.mjs) | Builds the IP plan tables and the controls for viewing and downloading the IOS configuration. |
+| [`ios-config.mjs`](public/scripts/ios-config.mjs) | Uses the address plan and firewall rules to generate Cisco IOS commands for the edge router, firewall, core switch, and access switch. |
+| [`public/assets/`](public/assets/) | Holds the device artwork used in the logical and physical views. |
+
+### Hosting, installer, and Packet Tracer
+
+| File | What it contains and does |
+| --- | --- |
+| [`firebase.json`](firebase.json) | Tells Firebase Hosting to serve `public/` and sets response headers for the site. |
+| [`serve.py`](serve.py) | Serves `public/` on the local computer with Python's standard library. Sets the JavaScript media type so browsers can load the modules. |
+| [`installer/windows.iss`](installer/windows.iss) | Builds the Windows installer. Sets the installation folder, checks the required tools, creates `.venv`, and adds the launch shortcut to the lab folder. |
+| [`installer/launch-firebase.py`](installer/launch-firebase.py) | Starts the Firebase Hosting emulator on port 5000 with a demo project. Opens the lab in the browser when the server is ready. |
+| [`packet-tracer/build-packet-tracer.py`](packet-tracer/build-packet-tracer.py) | Reads the topology and IOS commands through Node.js. Uses them to generate the `.pkt` file and checks the saved device and link counts. |
+| [`packet-tracer/requirements.txt`](packet-tracer/requirements.txt) | Pins the Python dependency that writes the Packet Tracer file. |
+
+To change a device or trace path, edit `network.mjs`. To change which traffic the firewall permits, edit `address-plan.mjs`. The browser traces and IOS export use that same rule data. See the [network design notes](docs/network-design.md) for the VLAN and traffic tables.
+
 ## Get started
 
 ### Open the lab in your browser
@@ -36,21 +69,6 @@ The switches keep the seven routed VLANs separate. The firewall is the gateway f
 The honeypot uses a core switch port on DMZ VLAN 50. The firewall permits HTTP from the upstream test host to the honeypot. It also permits the honeypot to send syslog to the S6 collector on VLAN 60. The **Honeypot to staff** trace shows an attempted connection stopping at the firewall.
 
 The browser animates predefined packet paths and checks them against the firewall rules in the IP plan. The traces are visual models. They send no packets to the addresses in the diagram.
-
-## Technology and files
-
-| File or directory | Purpose |
-| --- | --- |
-| [`public/`](public/) | Static site built with HTML, CSS, JavaScript modules, and SVG. The browser runs the site without a JavaScript framework, a build step, or an application server. |
-| [`network.mjs`](public/scripts/network.mjs) and [`floor-plan.mjs`](public/scripts/floor-plan.mjs) | Define the devices, links, traffic paths, and room layout. |
-| [`address-plan.mjs`](public/scripts/address-plan.mjs) and [`ios-config.mjs`](public/scripts/ios-config.mjs) | Define IP addresses and firewall rules and generate the reference IOS configuration. |
-| [`brief.mjs`](public/scripts/brief.mjs) | Defines the presentation cards and links them to traffic traces. |
-| [`firebase.json`](firebase.json) | Configures Firebase Hosting for the static site. |
-| [`serve.py`](serve.py) | Runs the web app on your computer with Python. |
-| [`installer/`](installer/) | Source and build steps for the Windows installer. |
-| [`public/assets/`](public/assets/) | Device artwork used in the topology and physical views. |
-| [`packet-tracer/`](packet-tracer/) | Ready-to-open lab, Python generator, and its pinned dependency. The generator reads the same project data with Node.js. |
-| [`docs/`](docs/) | Topology screenshot and [network design notes](docs/network-design.md). |
 
 ## Work with the source code
 
