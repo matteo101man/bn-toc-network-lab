@@ -1,0 +1,14 @@
+# Local workspace and build outputs
+/.firebase/
+/.firebaserc
+/firebase-debug*.log
+/BN TOC Network Lab.pkt
+/context.md
+/*.pptx
+
+# Local tools and credentials
+__pycache__/
+.venv/
+node_modules/
+.env
+.env.*

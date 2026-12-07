@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>BN TOC Network Lab</title>
+  <link rel="stylesheet" href="/styles.css?v=13">
+  <script type="module" src="/app.mjs?v=13"></script>
+</head>
+<body>
+  <main>
+    <div class="workspace" id="planner">
+      <section class="topology panel" aria-label="Network diagram views">
+        <div class="map-toolbar">
+          <div class="view-tabs" role="tablist" aria-label="Diagram view">
+            <button type="button" id="logical-tab" role="tab" aria-selected="true" aria-controls="viewport" data-view="logical">Logical topology</button>
+            <button type="button" id="physical-tab" role="tab" aria-selected="false" aria-controls="viewport" tabindex="-1" data-view="physical">Physical layout</button>
+            <button type="button" id="brief-tab" role="tab" aria-selected="false" aria-controls="viewport" tabindex="-1" data-view="brief">Brief</button>
+          </div>
+          <div class="map-controls"><button class="button square" id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-status" aria-label="Zoom"></output><button class="button square" id="zoom-in" aria-label="Zoom in">+</button><button class="button" id="fit">Fit view</button><button type="button" id="open-addresses" class="button">IP plan</button><button type="button" id="open-brief" class="button">Briefing notes</button><button type="button" id="fullscreen" class="button">Full screen</button></div>
+        </div>
+        <div id="viewport" class="viewport" role="tabpanel" aria-labelledby="logical-tab"><div id="world" class="world"><svg id="wiring" viewBox="0 0 1100 650" aria-hidden="true"></svg><div id="nodes"></div><div id="firewall-toast" class="firewall-toast" aria-hidden="true" hidden><span></span></div><div id="callout" class="callout" hidden></div></div></div>
+        <section id="brief-caption" class="brief-caption" aria-live="polite" aria-atomic="true" hidden></section>
+      </section>
+      <aside class="rail" aria-label="Topology tools">
+        <section id="brief-controls" class="rail-card" hidden><h2>Brief</h2><p id="brief-progress" class="brief-progress"></p><div class="brief-navigation"><button type="button" class="button" id="brief-previous">Previous</button><button type="button" class="button primary" id="brief-next">Next</button></div><div id="brief-demos" class="brief-demos" hidden></div></section>
+        <section id="trace-panel" class="rail-card"><h2>Traffic traces</h2><div id="trace-options" class="trace-options"></div><div id="trace-view" class="trace-view" hidden><p id="trace-packet" class="trace-packet"></p><p id="trace-status" role="status"></p><div class="trace-controls"><button type="button" id="trace-play" class="button primary">Play</button><button type="button" id="trace-step" class="button">Step</button><button type="button" id="trace-reset" class="button">Clear</button></div></div></section>
+        <section id="zones-panel" class="rail-card zones-card"><h2>Network zones</h2><div id="zone-options" class="zone-options"></div></section>
+      </aside>
+    </div>
+  </main>
+  <dialog id="brief" aria-labelledby="brief-title">
+    <header class="dialog-header"><div><div class="eyebrow">10-minute team brief</div><h2 id="brief-title">Architecture briefing</h2></div><form method="dialog"><button class="button square" aria-label="Close briefing notes">×</button></form></header>
+    <div class="brief-content">
+      <section><h3>0–2 min · Top row</h3><p>Start at the upstream cloud. Move right to the edge router and the boundary firewall. Explain the external boundary and how the firewall permits or blocks traffic.</p></section>
+      <section><h3>2–5 min · Equipment row</h3><p>Start at the honeypot. Explain why its core switch port uses DMZ VLAN 50. Show how the firewall permits the upstream test host to reach the decoy and permits the decoy to send syslog to S6. Then show the access switch, core switch, and TOC Services.</p></section>
+      <section><h3>5–7 min · Workstation row</h3><p>Move left to right from S3 to S2, S4, the Command Group, and S1. Finish at the S6 log collector and the Signal workstation. Explain why S1 and S4 share the Support VLAN and the other groups use separate VLANs.</p></section>
+      <section><h3>7–10 min · Failure and expansion</h3><p>A firewall failure stops traffic through the firewall. A core switch failure disconnects users and services. A configured spare and a restore procedure help the team restore service. Additional access switches can use the same VLANs.</p></section>
+      <section class="references"><h3>Army doctrine</h3><p>Commanders use networks to communicate and share information. Signal personnel provide and protect the network that supports these functions. The diagram shows one classroom example.</p><ul><li><a href="https://rdl.train.army.mil/catalog-ws/view/100.ATSC/1FE33715-CFD1-4614-A489-B3E0480C3F80-1428688882108/adp6_0.pdf#page=33" target="_blank" rel="noopener">ADP 6-0 · Command and control system, paras. 1-100 and 1-105–1-106</a></li><li><a href="https://rdl.train.army.mil/catalog-ws/view/100.ATSC/BC9C592A-8525-434E-A304-E0BAF39B67A4-1390567743708/fm6_02.pdf#page=32" target="_blank" rel="noopener">FM 6-02 · Signal support to command and control, paras. 1-137–1-139</a></li></ul></section>
+    </div>
+  </dialog>
+  <dialog id="address-plan" class="address-dialog" aria-labelledby="address-plan-title">
+    <header class="dialog-header"><div><h2 id="address-plan-title">IP plan and Packet Tracer lab</h2></div><form method="dialog"><button class="button square" aria-label="Close IP plan">×</button></form></header>
+    <div class="brief-content address-content">
+      <section><h3>VLANs and gateways</h3><p>Each VLAN uses a static /27 subnet with mask 255.255.255.224. The firewall owns each default gateway.</p><div class="address-table" id="vlan-addresses"></div></section>
+      <section><h3>Device addresses and switch ports</h3><p>Port labels use Fa for FastEthernet and Gi for GigabitEthernet. Endpoint labels show both ends of each access link.</p><div class="address-table" id="host-addresses"></div></section>
+      <section><h3>Links and routes</h3><ul><li>Core Gi0/1 to firewall Gi0/0 carries all routed VLANs with 802.1Q tags. Core Fa0/2 connects the honeypot to DMZ VLAN 50. The core switches frames and uses only a management IP.</li><li>Core Gi0/2 to Access Gi0/1 carries VLANs <span id="staff-trunk-vlans"></span>. VLAN 999 is the unused native VLAN on both trunks. It has no gateway.</li><li>Firewall Gi0/1 uses 192.0.2.2/30. Its default route points to Edge Gi0/0 at 192.0.2.1. The edge routes 10.42.0.0/16 back to 192.0.2.2.</li><li>Edge Gi0/1 uses 198.51.100.1/24. The upstream test server uses 198.51.100.10/24. The isolated lab uses static routes and no NAT.</li></ul></section>
+      <section><h3>Firewall policy</h3><p>The firewall blocks other new traffic between zones. Stateful inspection permits matching TCP replies. The syslog rule passes UDP in one direction.</p><div class="address-table" id="firewall-policy"></div><p>Device SSH permits only the Signal workstation at 10.42.60.11. To enable SSH in the lab, create a local user and generate RSA keys on each device.</p></section>
+      <section><h3>Packet Tracer comparison</h3><p>The app shows the forward path after address resolution. In Packet Tracer Simulation mode, ARP may appear first. A Layer 2 switch keeps traffic in its VLAN. The firewall routes the packet and uses a new Ethernet frame when it sends the packet out. When two hosts share a VLAN, their traffic stays on the switch.</p><p>Use the browser or a matching Complex PDU for TCP 443 and TCP 22. A Simple PDU sends ICMP and does not test these rules. For UDP 514, use a syslog-capable sender or a matching Complex PDU if your model supports it. The Signal console’s local view of the collected log is a separate operation.</p><p>Review traffic with Capture/Forward and inspect the incoming and outgoing PDU details.</p><ul><li><a href="https://contenthub.netacad.com/legacy/RSE/5.02/hu/course/files/5.1.3.6%20Packet%20Tracer%20-%20Configuring%20Router-on-a-Stick%20Inter-VLAN%20Routing%20Instructions.pdf" target="_blank" rel="noopener">Cisco lab · Router-on-a-stick routing</a></li><li><a href="https://contenthub.netacad.com/legacy/CCNAS/2.0/en/course/files/4.4.1.1%20Packet%20Tracer%20-%20Configuring%20a%20Zone-Based%20Policy%20Firewall%20%28ZPF%29.pdf" target="_blank" rel="noopener">Cisco lab · Zone-Based Policy Firewall</a></li><li><a href="https://contenthub.netacad.com/legacy/I2PT/1.1/en/course/files/3.1.1.3%20Packet%20Tracer%20-%20Explore%20Network%20Functionality%20Using%20PDUs.pdf#page=3" target="_blank" rel="noopener">Cisco lab · PDU simulation</a></li></ul></section>
+      <section><h3>Cisco IOS lab configurations</h3><p>Use two Layer 2 switches and a router with IOS zone-based firewall support for the firewall role. Match the interface names to your models. The app validates the trace rules. These IOS configurations still need a Packet Tracer run.</p><div id="ios-configs" class="ios-configs"></div><button type="button" id="download-config" class="button">Download configurations</button></section>
+    </div>
+  </dialog>
+</body>
+</html>
