@@ -8,16 +8,6 @@ The BN TOC Network Lab is an interactive classroom model of a battalion tactical
 
 [Open the live lab](https://bn-toc-network-lab.web.app/) and select **Logical topology**, **Physical layout**, or **Brief**. To watch a packet move through the network, select a traffic trace and click **Play**. You can use the browser version without an account or an installation.
 
-### Open the lab in Cisco Packet Tracer
-
-1. Go to the [Cisco Networking Academy download page](https://www.netacad.com/resources/lab-downloads). Sign in or create an account if Cisco asks you to.
-2. Download the Packet Tracer installer for your computer. Open it and follow the setup steps. See [Cisco’s installation guide](https://www.netacad.com/skillsforall/files/Cisco_Packet_Tracer_Download_and_Installation_Instructions.pdf) for Windows, macOS, and Ubuntu.
-3. Start Packet Tracer. If it asks you to sign in, use the same Cisco account and return to Packet Tracer after sign-in.
-4. [Download BN TOC Network Lab.pkt](https://github.com/matteo101man/bn-toc-network-lab/raw/refs/heads/main/packet-tracer/BN%20TOC%20Network%20Lab.pkt) and save it to your **Downloads** folder.
-5. In Packet Tracer, choose **File → Open**. Select **BN TOC Network Lab.pkt** from **Downloads**.
-
-The lab file was built with Packet Tracer 9.0.1. You can open the included file directly.
-
 ![Logical topology with the TOC workstations, network zones, and traffic trace controls](docs/topology.png)
 
 ## Use the lab
@@ -70,6 +60,18 @@ If the page opens but the diagram stays blank, use the Firebase Hosting emulator
 ```sh
 npx firebase-tools emulators:start --only hosting --project demo-bn-toc-network-lab
 ```
+
+## Optional verification with Packet Tracer
+
+Use Cisco Packet Tracer if you want to check the network configuration or test a traffic flow in a simulator. The included lab file was built with Packet Tracer 9.0.1.
+
+### Install Packet Tracer and open the lab
+
+1. Go to the [Cisco Networking Academy download page](https://www.netacad.com/resources/lab-downloads). Sign in or create an account if Cisco asks you to.
+2. Download the Packet Tracer installer for your computer. Open it and follow the setup steps. See [Cisco’s installation guide](https://www.netacad.com/skillsforall/files/Cisco_Packet_Tracer_Download_and_Installation_Instructions.pdf) for Windows, macOS, and Ubuntu.
+3. Start Packet Tracer. If it asks you to sign in, use the same Cisco account and return to Packet Tracer after sign-in.
+4. [Download BN TOC Network Lab.pkt](https://github.com/matteo101man/bn-toc-network-lab/raw/refs/heads/main/packet-tracer/BN%20TOC%20Network%20Lab.pkt) and save it to your **Downloads** folder.
+5. In Packet Tracer, choose **File → Open**. Select **BN TOC Network Lab.pkt** from **Downloads**.
 
 ### Regenerate the Packet Tracer file
 
