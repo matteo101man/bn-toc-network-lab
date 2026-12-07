@@ -37,6 +37,7 @@ The browser animates predefined packet paths and checks them against the firewal
 | [`address-plan.mjs`](public/scripts/address-plan.mjs) and [`ios-config.mjs`](public/scripts/ios-config.mjs) | Define IP addresses and firewall rules and generate the reference IOS configuration. |
 | [`brief.mjs`](public/scripts/brief.mjs) | Defines the presentation cards and links them to traffic traces. |
 | [`firebase.json`](firebase.json) | Configures Firebase Hosting for the static site. |
+| [`serve.py`](serve.py) | Runs the web app on your computer with Python. |
 | [`public/assets/`](public/assets/) | Device artwork used in the topology and physical views. |
 | [`packet-tracer/`](packet-tracer/) | Ready-to-open lab, Python generator, and its pinned dependency. The generator reads the same project data with Node.js. |
 | [`docs/`](docs/) | Topology screenshot and [network design notes](docs/network-design.md). |
@@ -45,21 +46,49 @@ The browser animates predefined packet paths and checks them against the firewal
 
 ### Run the web app on your computer
 
-1. On the repository page, click **Code → Download ZIP**. Extract the ZIP file and open the extracted folder.
-2. Open a terminal in that folder. On Windows, click the address bar in File Explorer, type `powershell`, and press **Enter**. On macOS, open Terminal, type `cd` followed by a space, drag the extracted folder into the Terminal window, and press **Return**.
-3. Run the command below. If you need Python, use the [official Python download page](https://www.python.org/downloads/). On Windows, try `py` in place of `python` if needed. On macOS or Linux, try `python3`.
+You need Python 3.10 or later and a web browser. The local web app uses only Python's built-in tools.
 
-   ```sh
-   python -m http.server 8000 --directory public
-   ```
+#### 1. Install Python
 
-4. Open [http://localhost:8000](http://localhost:8000/) in your browser. Keep the terminal open while you use the app. Press **Ctrl+C** in the terminal to stop it.
+**Windows.** Open PowerShell from the Start menu and run this command.
 
-If the page opens but the diagram stays blank, use the Firebase Hosting emulator instead. This command requires Node.js. Open the local address that the emulator displays.
+```powershell
+winget install --id Python.Python.3.12 --exact --source winget
+```
+
+When the installation finishes, close PowerShell and open it again. Run `py --version` to check the installation. If Windows cannot find `winget`, download the Windows installer from [python.org](https://www.python.org/downloads/windows/). Select **Add Python to PATH** if the installer shows that option. If `py` is unavailable, use `python` in the Windows commands below.
+
+**macOS.** Download and open the [Python installer for macOS](https://www.python.org/downloads/macos/). If you already use Homebrew, you can run `brew install python` instead. Open a new Terminal window and run `python3 --version`.
+
+**Ubuntu or Debian.** Open Terminal and run these commands.
 
 ```sh
-npx firebase-tools emulators:start --only hosting --project demo-bn-toc-network-lab
+sudo apt update
+sudo apt install python3-full
+python3 --version
 ```
+
+#### 2. Download and extract the project
+
+1. On the GitHub repository page, select **Code → Download ZIP**.
+2. Extract the ZIP file. Open the folder that contains `README.md` and `serve.py`.
+3. Open a terminal in that folder. On Windows, click the File Explorer address bar, type `powershell`, and press **Enter**. On macOS, type `cd` followed by a space in Terminal, drag the extracted folder into Terminal, and press **Return**. On Linux, use your file manager's **Open in Terminal** command if available.
+
+#### 3. Start the app
+
+On Windows, run this command.
+
+```powershell
+py serve.py
+```
+
+On macOS or Linux, run this command.
+
+```sh
+python3 serve.py
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000/) in your browser. Keep the terminal open while you use the app. Press **Ctrl+C** to stop it. If the terminal says port 8000 is in use, add `--port 8001` to the command and open the address it prints.
 
 ## Optional verification with Packet Tracer
 
@@ -75,11 +104,31 @@ Use Cisco Packet Tracer if you want to check the network configuration or test a
 
 ### Regenerate the Packet Tracer file
 
-This step is for people who want to build a new `.pkt` file after changing the network data. Install Git, Node.js, Python 3.10 or later, and Cisco Packet Tracer 9.0.1 with its bundled zone-based firewall exercise. Use `--installation` if Packet Tracer uses a different installation path.
+Use these steps to build a new `.pkt` file after you change the network data. Install Python as shown above and install Packet Tracer 9.0.1 with its bundled zone-based firewall exercise.
 
-```sh
-python -m pip install -r packet-tracer/requirements.txt
-python packet-tracer/build-packet-tracer.py
+**Windows.** If you need Git or Node.js, open PowerShell and run the applicable commands. Then open a new PowerShell window in the project folder.
+
+```powershell
+winget install --id Git.Git --exact --source winget
+winget install --id OpenJS.NodeJS.LTS --exact --source winget
+git --version
+node --version
 ```
 
-The generator saves the lab in `packet-tracer/` and checks the device and link counts.
+If `winget` is unavailable, use the official [Git for Windows](https://git-scm.com/install/windows) and [Node.js](https://nodejs.org/en/download) installers. Create a project environment and run the generator.
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r packet-tracer/requirements.txt
+.\.venv\Scripts\python.exe packet-tracer/build-packet-tracer.py
+```
+
+**macOS or Linux.** On macOS, install [Node.js](https://nodejs.org/en/download) and run `xcode-select --install` if Git is unavailable. On Ubuntu or Debian, run `sudo apt install git nodejs`. Run `git --version` and `node --version` to check both installations. Then run these commands in the project folder.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r packet-tracer/requirements.txt
+.venv/bin/python packet-tracer/build-packet-tracer.py --installation "/path/to/packet-tracer"
+```
+
+Replace `/path/to/packet-tracer` with the folder that contains Packet Tracer's `saves` directory. Add `--installation` on Windows if you used a different installation folder. The generator saves the new lab in `packet-tracer/`.
