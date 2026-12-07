@@ -6,6 +6,8 @@ Install [Inno Setup 6](https://jrsoftware.org/isinfo.php). Open a terminal in th
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer/windows.iss
 ```
 
-The compiler writes `installer/output/BN-TOC-Network-Lab-Setup.exe`. Setup installs the web app, adds a Start menu shortcut, and creates a `.venv` under the lab install folder. It downloads Python if a compatible installation is unavailable. The generator tools option also checks or installs Git and Node.js and adds the generator packages to `.venv`.
+The compiler writes `installer/output/BN-TOC-Network-Lab-Setup.exe`. Setup puts the launch shortcut, `.venv`, and Firebase Hosting tools in the selected folder. It uses the source files already in a downloaded or cloned project folder. For a standalone download, Setup suggests a lab folder next to the installer.
+
+Setup checks Python and Node.js and installs them if needed. The shortcut starts the Firebase Hosting emulator on port 5000 with the demo project ID. The generator tools option checks or installs Git and adds the generator packages to `.venv`.
 
 Setup includes the `.pkt` file. Install Cisco Packet Tracer separately to open it.

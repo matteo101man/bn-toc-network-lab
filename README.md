@@ -11,10 +11,11 @@ The BN TOC Network Lab is an interactive classroom model of a battalion tactical
 ### Install the lab on Windows
 
 1. [Download the Windows installer](https://github.com/matteo101man/bn-toc-network-lab/releases/latest/download/BN-TOC-Network-Lab-Setup.exe).
-2. Open **BN-TOC-Network-Lab-Setup.exe**. Follow the setup screens. Keep **Install Git, Node.js, and the lab generator packages** selected if you want those tools.
-3. Open **BN TOC Network Lab** from the Start menu. It starts a local server and opens the lab in your browser. Close the server window or press **Ctrl+C** to stop it.
+2. Open **BN-TOC-Network-Lab-Setup.exe** and choose a folder. If you downloaded the installer by itself, Setup suggests a **BN TOC Network Lab** folder beside it. If you put the installer in a downloaded or cloned project folder, Setup suggests that folder and uses its existing source files.
+3. Keep **Install Git and the lab generator packages** selected if you want to rebuild the Packet Tracer file.
+4. Open **Launch BN TOC Network Lab** in the folder you chose. It starts the Firebase Hosting emulator at [http://127.0.0.1:5000](http://127.0.0.1:5000/) and opens the lab in your browser. Press **Ctrl+C** in the server window to stop it.
 
-Setup uses Windows Package Manager (WinGet) to download missing tools. Keep your internet connection on during setup. It creates a `.venv` folder for the lab so its Python packages stay separate from your other projects. For the simulator itself, see [Optional verification with Packet Tracer](#optional-verification-with-packet-tracer).
+Setup uses Windows Package Manager (WinGet) to download missing tools. Keep your internet connection on during setup. Node.js runs the Firebase emulator with a demo project. You can use it without signing in to Firebase. Python creates the lab's `.venv` folder and runs the shortcut. For the simulator itself, see [Optional verification with Packet Tracer](#optional-verification-with-packet-tracer).
 
 ![Logical topology with the TOC workstations, network zones, and traffic trace controls](docs/topology.png)
 
@@ -55,7 +56,15 @@ The browser animates predefined packet paths and checks them against the firewal
 
 ### Run the web app on your computer
 
-You need Python 3.10 or later and a web browser. The local web app uses only Python's built-in tools.
+The web app is static HTML, CSS, JavaScript, and artwork. For the same local setup as the Windows shortcut, install [Node.js](https://nodejs.org/en/download) and run this command from the project folder. The emulator serves the app at port 5000.
+
+```sh
+npx --yes firebase-tools@15.10.0 emulators:start --only hosting --project demo-bn-toc-network-lab
+```
+
+#### Lightweight Python option
+
+You can also serve the same web files with Python 3.10 or later and a web browser. This option uses Python's built-in tools.
 
 #### 1. Install Python
 

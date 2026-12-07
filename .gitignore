@@ -6,6 +6,9 @@
 /context.md
 /*.pptx
 /installer/output/
+/.firebase-tools/
+/Launch BN TOC Network Lab.lnk
+/launch-firebase.py
 
 # Local tools and credentials
 __pycache__/
