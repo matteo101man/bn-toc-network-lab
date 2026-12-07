@@ -8,6 +8,14 @@ The BN TOC Network Lab is an interactive classroom model of a battalion tactical
 
 [Open the live lab](https://bn-toc-network-lab.web.app/) and select **Logical topology**, **Physical layout**, or **Brief**. To watch a packet move through the network, select a traffic trace and click **Play**. You can use the browser version without an account or an installation.
 
+### Install the lab on Windows
+
+1. [Download the Windows installer](https://github.com/matteo101man/bn-toc-network-lab/releases/latest/download/BN-TOC-Network-Lab-Setup.exe).
+2. Open **BN-TOC-Network-Lab-Setup.exe**. Follow the setup screens. Keep **Install Git, Node.js, and the lab generator packages** selected if you want those tools.
+3. Open **BN TOC Network Lab** from the Start menu. It starts a local server and opens the lab in your browser. Close the server window or press **Ctrl+C** to stop it.
+
+Setup uses Windows Package Manager (WinGet) to download missing tools. Keep your internet connection on during setup. It creates a `.venv` folder for the lab so its Python packages stay separate from your other projects. For the simulator itself, see [Optional verification with Packet Tracer](#optional-verification-with-packet-tracer).
+
 ![Logical topology with the TOC workstations, network zones, and traffic trace controls](docs/topology.png)
 
 ## Use the lab
@@ -38,6 +46,7 @@ The browser animates predefined packet paths and checks them against the firewal
 | [`brief.mjs`](public/scripts/brief.mjs) | Defines the presentation cards and links them to traffic traces. |
 | [`firebase.json`](firebase.json) | Configures Firebase Hosting for the static site. |
 | [`serve.py`](serve.py) | Runs the web app on your computer with Python. |
+| [`installer/`](installer/) | Source and build steps for the Windows installer. |
 | [`public/assets/`](public/assets/) | Device artwork used in the topology and physical views. |
 | [`packet-tracer/`](packet-tracer/) | Ready-to-open lab, Python generator, and its pinned dependency. The generator reads the same project data with Node.js. |
 | [`docs/`](docs/) | Topology screenshot and [network design notes](docs/network-design.md). |

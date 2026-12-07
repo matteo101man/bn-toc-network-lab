@@ -5,6 +5,7 @@
 /BN TOC Network Lab.pkt
 /context.md
 /*.pptx
+/installer/output/
 
 # Local tools and credentials
 __pycache__/

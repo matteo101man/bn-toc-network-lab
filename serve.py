@@ -4,6 +4,7 @@ import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import webbrowser
 
 
 class LabRequestHandler(SimpleHTTPRequestHandler):
@@ -14,11 +15,15 @@ class LabRequestHandler(SimpleHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port', type=int, default=8000, help='local port (default: 8000)')
+    parser.add_argument('--open-browser', action='store_true', help='open the lab after the server starts')
     options = parser.parse_args()
     public = Path(__file__).resolve().parent / 'public'
     handler = partial(LabRequestHandler, directory=public)
     with ThreadingHTTPServer(('127.0.0.1', options.port), handler) as server:
-        print(f'Open http://127.0.0.1:{server.server_port}/ in your browser.', flush=True)
+        address = f'http://127.0.0.1:{server.server_port}/'
+        print(f'Open {address} in your browser. Press Ctrl+C to stop.', flush=True)
+        if options.open_browser:
+            webbrowser.open(address)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
